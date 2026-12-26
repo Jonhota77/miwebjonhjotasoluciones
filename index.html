@@ -567,6 +567,23 @@ Servicio: Software a la medida</p>
       $('textoEnviar').textContent = 'Abriendo WhatsApp';
       setTimeout(() => { $('textoEnviar').textContent = 'Enviar por WhatsApp'; }, 2500);
     });
+
+    // Enlaces directos (#tv, #libro...): Tailwind aplica los estilos después de cargar
+    // y mueve el contenido, así que se vuelve a ubicar la sección cuando ya hay diseño
+    const destinoInicial = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (destinoInicial) {
+      let tocado = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((t) => addEventListener(t, () => { tocado = true; }, { once: true, passive: true }));
+      const limite = Date.now() + 5000;
+      const ubicar = () => {
+        if (tocado) return;
+        const listo = getComputedStyle(document.querySelector('header')).position === 'fixed';
+        if (listo) destinoInicial.scrollIntoView({ behavior: 'instant' });
+        else if (Date.now() < limite) setTimeout(ubicar, 60);
+      };
+      ubicar();
+      addEventListener('load', () => setTimeout(ubicar, 150));
+    }
   </script>
 </body>
 </html>
