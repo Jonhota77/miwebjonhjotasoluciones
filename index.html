@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jonh Jota Soluciones - Soporte Técnico Ipiales</title>
+    <title>Jonh Jota Soluciones - Software, páginas web y aplicaciones</title>
+    <meta name="description" content="Software a la medida, páginas web, aplicaciones móviles, bots y servicio técnico de computadores. Escríbeme por WhatsApp.">
+    <meta property="og:title" content="Jonh Jota Soluciones">
+    <meta property="og:description" content="Software, páginas web, aplicaciones y bots para negocios.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -52,7 +55,7 @@
         
         /* Hero */
         .hero {
-            background: linear-gradient(rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.9)), url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background: #334155;
             background-size: cover;
             color: white;
             padding: 80px 20px;
@@ -216,6 +219,32 @@
             margin-bottom: 30px;
         }
         
+        /* Títulos, proyectos y libro */
+        .titulo { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+        .titulo h2 { color: var(--dark); font-size: 2rem; margin-bottom: 12px; }
+        .titulo p { color: #475569; line-height: 1.6; }
+        .servicios-grid { max-width: 1140px; margin-left: auto; margin-right: auto; }
+        .servicio-card { display: flex; flex-direction: column; }
+        .servicio-card h3 { color: var(--dark); margin-bottom: 12px; }
+        .servicio-card p { color: #475569; line-height: 1.6; margin-bottom: 20px; }
+        .servicio-card .btn-primary { margin-top: auto; }
+        .soporte { background: white; }
+        .soporte .servicio-card { background: var(--light); box-shadow: none; }
+        .proyectos { padding: 80px 20px; background: var(--dark); color: white; }
+        .proyectos .titulo h2 { color: white; }
+        .proyectos .titulo p { color: #cbd5e1; }
+        .proyectos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1140px; margin: 0 auto; }
+        .proyecto { background: rgba(255,255,255,0.08); padding: 28px; border-radius: 15px; }
+        .proyecto h3 { margin-bottom: 10px; }
+        .proyecto p { color: #cbd5e1; line-height: 1.6; }
+        .libro { background: #d63f1e; color: #fff3e6; padding: 80px 20px; }
+        .libro-int { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+        .libro img { width: 100%; height: auto; display: block; box-shadow: 0 20px 45px rgba(0,0,0,0.35); }
+        .libro h2 { font-size: 2.4rem; line-height: 1.1; margin-bottom: 16px; }
+        .libro p { font-size: 1.1rem; line-height: 1.65; margin-bottom: 18px; }
+        .btn-libro { display: inline-block; background: #1a1410; color: #fff3e6; padding: 16px 32px; border-radius: 10px; font-weight: bold; font-size: 1.1rem; text-decoration: none; }
+        a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+
         /* Responsive */
         @media (max-width: 768px) {
             .header {
@@ -229,6 +258,11 @@
             .hero h2 {
                 font-size: 2rem;
             }
+            .hero, .servicios, .cita-section, .proyectos, .libro { padding-top: 56px; padding-bottom: 56px; }
+            .servicios-grid { grid-template-columns: 1fr; }
+            .cita-container { padding: 24px; }
+            .libro-int { grid-template-columns: 1fr; gap: 32px; }
+            .libro img { max-width: 230px; }
         }
     </style>
 </head>
@@ -239,7 +273,7 @@
             <i class="fas fa-laptop-code" style="font-size: 2rem; color: var(--secondary);"></i>
             <div>
                 <h1>Jonh Jota <span>Soluciones</span></h1>
-                <p style="opacity: 0.8; font-size: 0.9rem;">Soporte Técnico Profesional en Ipiales</p>
+                <p style="opacity: 0.8; font-size: 0.9rem;">Software, páginas web y aplicaciones</p>
             </div>
         </div>
         
@@ -247,8 +281,8 @@
             <p style="margin-bottom: 10px;">
                 <i class="fas fa-phone"></i> Llama ahora: <strong>+57 316 861 4180</strong>
             </p>
-            <a href="https://wa.me/573123456789?text=Hola%20Jonh%20Jota%20Soluciones,%20necesito%20soporte%20técnico" 
-               class="whatsapp-btn" target="_blank">
+            <a href="https://wa.me/573168614180?text=Hola%20Jonh%20Jota%20Soluciones,%20quiero%20informaci%C3%B3n" 
+               class="whatsapp-btn" target="_blank" rel="noopener">
                 <i class="fab fa-whatsapp"></i> WhatsApp
             </a>
         </div>
@@ -256,32 +290,104 @@
     
     <!-- Hero Section -->
     <section class="hero">
-        <h2>Tu Computadora Rápida Como Nueva</h2>
-        <p style="max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem; opacity: 0.9;">
-            Servicio técnico profesional a domicilio. Reparamos, mantenemos y vendemos computadoras en Ipiales y Pasto.
+        <h2>Software hecho para tu negocio</h2>
+        <p style="max-width: 640px; margin: 0 auto 30px; font-size: 1.15rem; line-height: 1.6;">
+            Programas, páginas web, aplicaciones y bots a la medida. También mantenimiento y mejora de computadores.
         </p>
         
-        <div class="hero-badges">
-            <div class="badge">✅ Servicio a Domicilio</div>
-            <div class="badge">✅ Garantía 30 Días</div>
-            <div class="badge">✅ Respuesta en 2 Horas</div>
-            <div class="badge">✅ Precios Justos</div>
-        </div>
-        
-        <a href="#cita" class="btn-primary" style="width: auto; display: inline-flex; padding: 15px 40px;">
-            <i class="fas fa-calendar-check"></i> Agenda Tu Cita
+        <a href="#cita" class="btn-primary" style="width: auto; display: inline-flex; padding: 15px 40px; text-decoration: none;">
+            <i class="fas fa-comments"></i> Cuéntame qué necesitas
         </a>
     </section>
     
-    <!-- Servicios -->
-    <section class="servicios">
-        <div style="text-align: center; margin-bottom: 50px;">
-            <h2 style="color: var(--dark); font-size: 2rem; margin-bottom: 15px;">
-                Nuestros Servicios
-            </h2>
-            <p style="color: #64748b; max-width: 600px; margin: 0 auto;">
-                Soluciones integrales para tu equipo de cómputo
-            </p>
+    <!-- Software -->
+    <section class="servicios" id="software">
+        <div class="titulo">
+            <h2>Desarrollo de software</h2>
+            <p>Me cuentas el problema, te propongo una solución y la construimos por etapas.</p>
+        </div>
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <div class="servicio-icon"><i class="fas fa-code"></i></div>
+                <h3>Software a la medida</h3>
+                <p>Programas para llevar ventas, inventario, clientes o lo que tu negocio necesite controlar.</p>
+                <button class="btn-primary" onclick="selectService('Software a la medida')">
+                    <i class="fas fa-comments"></i> Consultar
+                </button>
+            </div>
+            <div class="servicio-card">
+                <div class="servicio-icon"><i class="fas fa-globe"></i></div>
+                <h3>Páginas web</h3>
+                <p>Sitios que se ven bien en el celular y le facilitan al cliente escribirte.</p>
+                <button class="btn-primary" onclick="selectService('Páginas web')">
+                    <i class="fas fa-comments"></i> Consultar
+                </button>
+            </div>
+            <div class="servicio-card">
+                <div class="servicio-icon"><i class="fas fa-mobile-screen"></i></div>
+                <h3>Aplicaciones móviles</h3>
+                <p>Aplicaciones Android para tu negocio o para tu propia idea.</p>
+                <button class="btn-primary" onclick="selectService('Aplicaciones móviles')">
+                    <i class="fas fa-comments"></i> Consultar
+                </button>
+            </div>
+            <div class="servicio-card">
+                <div class="servicio-icon"><i class="fas fa-robot"></i></div>
+                <h3>Bots y automatización</h3>
+                <p>Bots que responden, avisan y hacen por ti las tareas que se repiten.</p>
+                <button class="btn-primary" onclick="selectService('Bots y automatización')">
+                    <i class="fas fa-comments"></i> Consultar
+                </button>
+            </div>
+            <div class="servicio-card">
+                <div class="servicio-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3>Inteligencia artificial para negocios</h3>
+                <p>Te enseño a usarla en tareas reales: textos, atención, ventas y organización.</p>
+                <button class="btn-primary" onclick="selectService('Inteligencia artificial para negocios')">
+                    <i class="fas fa-comments"></i> Consultar
+                </button>
+            </div>
+            <div class="servicio-card">
+                <div class="servicio-icon"><i class="fas fa-server"></i></div>
+                <h3>Plataformas en línea</h3>
+                <p>Sistemas con usuarios, panel de control y datos en tiempo real.</p>
+                <button class="btn-primary" onclick="selectService('Plataformas en línea')">
+                    <i class="fas fa-comments"></i> Consultar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section class="proyectos" id="proyectos">
+        <div class="titulo">
+            <h2>Proyectos que he desarrollado</h2>
+        </div>
+        <div class="proyectos-grid">
+            <div class="proyecto"><h3>GPS Platform</h3><p>Rastreo de vehículos en tiempo real, con mapa, historial de recorridos y alertas.</p></div>
+            <div class="proyecto"><h3>Jota Fitness</h3><p>Aplicación Android con rutinas, seguimiento y progreso.</p></div>
+            <div class="proyecto"><h3>Ágil Sistema Contable</h3><p>Programa de escritorio para contabilidad, con reportes en PDF y Excel.</p></div>
+        </div>
+    </section>
+
+    <!-- Libro -->
+    <section class="libro" id="libro">
+        <div class="libro-int">
+            <img src="portada-dificil-de-manejar.jpg" width="600" height="900" alt="Portada del libro Difícil de manejar, de Jonh Jota" loading="lazy">
+            <div>
+                <h2>Difícil de manejar</h2>
+                <p>Mi libro: 52 leyes para leer a la gente, ganar respeto y poner límites. Lo escribí en pandemia y hoy lo publico con mi nombre.</p>
+                <p>Recibes el libro en PDF al comprar. El audiolibro, narrado con voz generada por inteligencia artificial, te lo envío por WhatsApp.</p>
+                <a class="btn-libro" href="https://go.hotmart.com/T109200623E" target="_blank" rel="noopener">Ver el libro en Hotmart</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicio técnico -->
+    <section class="servicios soporte" id="soporte">
+        <div class="titulo">
+            <h2>Servicio técnico de computadores</h2>
+            <p>Mantenimiento, reparación y mejoras. Precios en pesos colombianos. Pregúntame por la atención a domicilio en tu zona.</p>
         </div>
         
         <div class="servicios-grid">
@@ -290,12 +396,12 @@
                 <div class="servicio-icon">
                     <i class="fas fa-tools"></i>
                 </div>
-                <h3 style="color: var(--dark); margin-bottom: 15px;">Mantenimiento Preventivo</h3>
-                <p style="color: #64748b; margin-bottom: 15px;">
+                <h3>Mantenimiento Preventivo</h3>
+                <p>
                     Limpieza interna, cambio de pasta térmica, optimización del sistema.
                 </p>
                 <div class="precio">$35.000</div>
-                <button class="btn-primary" onclick="selectService('Mantenimiento Preventivo', 40000)">
+                <button class="btn-primary" onclick="selectService('Mantenimiento Preventivo')">
                     <i class="fas fa-shopping-cart"></i> Solicitar
                 </button>
             </div>
@@ -305,12 +411,12 @@
                 <div class="servicio-icon">
                     <i class="fas fa-hdd"></i>
                 </div>
-                <h3 style="color: var(--dark); margin-bottom: 15px;">Cambio a SSD</h3>
-                <p style="color: #64748b; margin-bottom: 15px;">
+                <h3>Cambio a SSD</h3>
+                <p>
                     Reemplazo de disco duro mecánico por SSD. Tu PC arrancará en segundos.
                 </p>
                 <div class="precio">Desde $190.000</div>
-                <button class="btn-primary" onclick="selectService('Cambio a SSD', 190000)">
+                <button class="btn-primary" onclick="selectService('Cambio a SSD')">
                     <i class="fas fa-shopping-cart"></i> Solicitar
                 </button>
             </div>
@@ -320,12 +426,12 @@
                 <div class="servicio-icon">
                     <i class="fas fa-memory"></i>
                 </div>
-                <h3 style="color: var(--dark); margin-bottom: 15px;">Ampliación de RAM</h3>
-                <p style="color: #64748b; margin-bottom: 15px;">
+                <h3>Ampliación de RAM</h3>
+                <p>
                     Instalación de memoria RAM adicional. Mayor velocidad y multitarea.
                 </p>
                 <div class="precio">Desde $120.000</div>
-                <button class="btn-primary" onclick="selectService('Ampliación de RAM', 120000)">
+                <button class="btn-primary" onclick="selectService('Ampliación de RAM')">
                     <i class="fas fa-shopping-cart"></i> Solicitar
                 </button>
             </div>
@@ -335,12 +441,12 @@
                 <div class="servicio-icon">
                     <i class="fas fa-desktop"></i>
                 </div>
-                <h3 style="color: var(--dark); margin-bottom: 15px;">Formateo e Instalación</h3>
-                <p style="color: #64748b; margin-bottom: 15px;">
+                <h3>Formateo e Instalación</h3>
+                <p>
                     Windows 10/11, Office, drivers, antivirus. PC como nueva.
                 </p>
                 <div class="precio">$80.000</div>
-                <button class="btn-primary" onclick="selectService('Formateo e Instalación', 80000)">
+                <button class="btn-primary" onclick="selectService('Formateo e Instalación')">
                     <i class="fas fa-shopping-cart"></i> Solicitar
                 </button>
             </div>
@@ -350,12 +456,12 @@
                 <div class="servicio-icon">
                     <i class="fas fa-keyboard"></i>
                 </div>
-                <h3 style="color: var(--dark); margin-bottom: 15px;">Cambio de Teclado/Pantalla</h3>
-                <p style="color: #64748b; margin-bottom: 15px;">
+                <h3>Cambio de Teclado/Pantalla</h3>
+                <p>
                     Reparación de portátiles. Cambio de teclados, pantallas, bisagras.
                 </p>
                 <div class="precio">Consultar</div>
-                <button class="btn-primary" onclick="selectService('Cambio de Teclado/Pantalla', 0)">
+                <button class="btn-primary" onclick="selectService('Cambio de Teclado/Pantalla')">
                     <i class="fas fa-shopping-cart"></i> Consultar
                 </button>
             </div>
@@ -365,159 +471,77 @@
                 <div class="servicio-icon">
                     <i class="fas fa-laptop"></i>
                 </div>
-                <h3 style="color: var(--dark); margin-bottom: 15px;">Compra/Venta PC Usadas</h3>
-                <p style="color: #64748b; margin-bottom: 15px;">
+                <h3>Compra/Venta PC Usadas</h3>
+                <p>
                     Equipos reacondicionados con garantía. Excelente calidad-precio.
                 </p>
                 <div class="precio">Desde $500.000</div>
-                <button class="btn-primary" onclick="selectService('Compra/Venta PC Usadas', 500000)">
-                    <i class="fas fa-shopping-cart"></i> Ver Catálogo
+                <button class="btn-primary" onclick="selectService('Compra/Venta PC Usadas')">
+                    <i class="fas fa-shopping-cart"></i> Consultar equipos
                 </button>
             </div>
         </div>
     </section>
     
-    <!-- Formulario de Cita -->
+    <!-- Formulario -->
     <section class="cita-section" id="cita">
-        <div style="text-align: center; margin-bottom: 50px;">
-            <h2 style="color: var(--dark); font-size: 2rem; margin-bottom: 15px;">
-                Agenda Tu Servicio Técnico
-            </h2>
-            <p style="color: #64748b; max-width: 600px; margin: 0 auto;">
-                Completa el formulario y te contactaremos en menos de 2 horas
-            </p>
+        <div class="titulo">
+            <h2>Cuéntame qué necesitas</h2>
+            <p>Al tocar el botón se abre WhatsApp con tu mensaje listo. Tú lo revisas y lo envías.</p>
         </div>
         
         <div class="cita-container">
             <form id="citaForm">
                 <div class="form-group">
-                    <label><i class="fas fa-user"></i> Nombre Completo</label>
-                    <input type="text" id="clienteNombre" placeholder="Ej: María González" required>
+                    <label for="clienteNombre"><i class="fas fa-user"></i> Tu nombre</label>
+                    <input type="text" id="clienteNombre" autocomplete="name" maxlength="80" required>
                 </div>
                 
                 <div class="form-group">
-                    <label><i class="fas fa-phone"></i> Teléfono / WhatsApp</label>
-                    <input type="tel" id="clienteTelefono" placeholder="+57 300 123 4567" required>
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="fas fa-envelope"></i> Email (opcional)</label>
-                    <input type="email" id="clienteEmail" placeholder="tucorreo@ejemplo.com">
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="fas fa-map-marker-alt"></i> Dirección del Servicio</label>
-                    <input type="text" id="clienteDireccion" placeholder="Barrio, Calle, Casa/Apto" required>
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="fas fa-laptop"></i> Tipo de Equipo</label>
-                    <select id="tipoEquipo" required>
-                        <option value="">Seleccionar</option>
-                        <option value="portatil">Portátil/Laptop</option>
-                        <option value="escritorio">Computador de Escritorio</option>
-                        <option value="all-in-one">All-in-One</option>
-                        <option value="impresora">Impresora</option>
-                        <option value="otros">Otros</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="fas fa-tools"></i> Servicio Solicitado</label>
+                    <label for="servicioSolicitado"><i class="fas fa-list"></i> Servicio</label>
                     <select id="servicioSolicitado" required>
-                        <option value="">Seleccionar servicio</option>
-                        <option value="mantenimiento">Mantenimiento Preventivo</option>
-                        <option value="ssd">Cambio a SSD</option>
-                        <option value="ram">Ampliación de RAM</option>
-                        <option value="formateo">Formateo e Instalación</option>
-                        <option value="reparacion">Reparación General</option>
-                        <option value="compra">Compra de Equipo</option>
-                        <option value="venta">Venta de Equipo</option>
-                        <option value="diagnostico">Diagnóstico (Gratis)</option>
+                        <option value="">Selecciona un servicio</option>
+                        <optgroup label="Software">
+                            <option>Software a la medida</option>
+                            <option>Páginas web</option>
+                            <option>Aplicaciones móviles</option>
+                            <option>Bots y automatización</option>
+                            <option>Inteligencia artificial para negocios</option>
+                            <option>Plataformas en línea</option>
+                        </optgroup>
+                        <optgroup label="Servicio técnico">
+                            <option>Mantenimiento Preventivo</option>
+                            <option>Cambio a SSD</option>
+                            <option>Ampliación de RAM</option>
+                            <option>Formateo e Instalación</option>
+                            <option>Cambio de Teclado/Pantalla</option>
+                            <option>Compra/Venta PC Usadas</option>
+                            <option>Diagnóstico</option>
+                        </optgroup>
+                        <option>Otro</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
-                    <label><i class="fas fa-comment"></i> Descripción del Problema</label>
-                    <textarea id="descripcionProblema" rows="4" placeholder="Describe el problema o lo que necesitas..."></textarea>
+                    <label for="descripcionProblema"><i class="fas fa-comment"></i> ¿Qué necesitas?</label>
+                    <textarea id="descripcionProblema" rows="4" maxlength="600" required></textarea>
                 </div>
                 
                 <div class="form-group">
-                    <label><i class="fas fa-calendar"></i> Fecha Preferida</label>
-                    <input type="date" id="fechaCita" required>
+                    <label for="fechaCita"><i class="fas fa-calendar"></i> Fecha preferida (opcional)</label>
+                    <input type="date" id="fechaCita">
                 </div>
                 
-                <div class="form-group">
-                    <label><i class="fas fa-clock"></i> Horario Preferido</label>
-                    <select id="horarioCita" required>
-                        <option value="">Seleccionar horario</option>
-                        <option value="8-10">8:00 AM - 10:00 AM</option>
-                        <option value="10-12">10:00 AM - 12:00 PM</option>
-                        <option value="2-4">2:00 PM - 4:00 PM</option>
-                        <option value="4-6">4:00 PM - 6:00 PM</option>
-                    </select>
-                </div>
-                
-                <button type="submit" class="btn-primary">
-                    <i class="fas fa-paper-plane"></i> Agendar Cita
-                </button>
-                
-                <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">
+                <button type="submit" class="btn-whatsapp">
                     <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
                 </button>
             </form>
         </div>
     </section>
     
-    <!-- Testimonios -->
-    <section class="testimonios">
-        <div style="text-align: center; margin-bottom: 50px;">
-            <h2 style="font-size: 2rem; margin-bottom: 15px;">
-                Lo Que Dicen Nuestros Clientes
-            </h2>
-        </div>
-        
-        <div style="max-width: 800px; margin: 0 auto;">
-            <div class="testimonio-card">
-                <p style="font-style: italic; margin-bottom: 20px;">
-                    "Excelente servicio. Mi laptop estaba lenta y Jonh la reparó en menos de 2 horas. Muy profesional y con garantía. Totalmente recomendado."
-                </p>
-                <div style="display: flex; align-items: center;">
-                    <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; margin-right: 15px;"></div>
-                    <div>
-                        <h4>Carlos Mendoza</h4>
-                        <p style="opacity: 0.8; font-size: 0.9rem;">Docente - Ipiales</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="testimonio-card">
-                <p style="font-style: italic; margin-bottom: 20px;">
-                    "Le cambié el disco duro por un SSD y ahora mi computador vuela. El servicio a domicilio me salvó porque no podía mover el equipo. Precios justos."
-                </p>
-                <div style="display: flex; align-items: center;">
-                    <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; margin-right: 15px;"></div>
-                    <div>
-                        <h4>Ana Lucía Torres</h4>
-                        <p style="opacity: 0.8; font-size: 0.9rem;">Estudiante Universitaria</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
     <!-- Footer -->
     <footer class="footer">
         <div class="contacto-footer">
-            <div>
-                <h3 style="color: var(--secondary); margin-bottom: 15px;">
-                    <i class="fas fa-map-marker-alt"></i> Zona de Cobertura
-                </h3>
-                <p>Ipiales (Todo el área urbana)</p>
-                <p>Pasto (Zonas cercanas)</p>
-                <p>Servicio a domicilio</p>
-            </div>
-            
             <div>
                 <h3 style="color: var(--secondary); margin-bottom: 15px;">
                     <i class="fas fa-clock"></i> Horarios
@@ -531,199 +555,38 @@
                 <h3 style="color: var(--secondary); margin-bottom: 15px;">
                     <i class="fas fa-phone"></i> Contacto
                 </h3>
-                <p><i class="fab fa-whatsapp"></i> WhatsApp: +57 316 861 4180</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/573168614180?text=Hola" style="color: inherit;">+57 316 861 4180</a></p>
                 <p><i class="fas fa-phone"></i> Teléfono: 321 851 7788</p>
-                <p><i class="fas fa-envelope"></i> Email: suasa23b@gmail.com</p>
+                <p><i class="fas fa-envelope"></i> Correo: <a href="mailto:suasa23b@gmail.com" style="color: inherit;">suasa23b@gmail.com</a></p>
             </div>
         </div>
         
         <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 20px;">
-            <p>© 2024 Jonh Jota Soluciones. Todos los derechos reservados.</p>
-            <p style="opacity: 0.8; font-size: 0.9rem; margin-top: 10px;">
-                Servicio técnico profesional en Ipiales, Nariño
-            </p>
+            <p>© 2026 Jonh Jota Soluciones. Todos los derechos reservados.</p>
         </div>
     </footer>
 
     <script>
-        // Variables globales
-        let selectedService = '';
-        let selectedPrice = 0;
-        
-        // Seleccionar servicio
-        function selectService(service, price) {
-            selectedService = service;
-            selectedPrice = price;
-            
-            document.getElementById('servicioSolicitado').value = service.toLowerCase().replace(/\s+/g, '');
-            
-            // Scroll al formulario
+        const WHATSAPP = '573168614180';
+
+        // Lleva al formulario con el servicio ya elegido
+        function selectService(servicio) {
+            document.getElementById('servicioSolicitado').value = servicio;
             document.getElementById('cita').scrollIntoView({ behavior: 'smooth' });
-            
-            // Mostrar notificación
-            showNotification(`✅ Agregado: ${service} - $${price.toLocaleString()}`);
         }
-        
-        // Enviar formulario
-        document.getElementById('citaForm').addEventListener('submit', function(e) {
+
+        // Fecha mínima: hoy, en hora local
+        const hoy = new Date();
+        document.getElementById('fechaCita').min = new Date(hoy - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+        // El formulario arma el mensaje y abre WhatsApp
+        document.getElementById('citaForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            
-            // Recopilar datos
-            const citaData = {
-                nombre: document.getElementById('clienteNombre').value,
-                telefono: document.getElementById('clienteTelefono').value,
-                email: document.getElementById('clienteEmail').value || 'No proporcionado',
-                direccion: document.getElementById('clienteDireccion').value,
-                equipo: document.getElementById('tipoEquipo').value,
-                servicio: document.getElementById('servicioSolicitado').value,
-                problema: document.getElementById('descripcionProblema').value,
-                fecha: document.getElementById('fechaCita').value,
-                horario: document.getElementById('horarioCita').value,
-                timestamp: new Date().toISOString(),
-                status: 'nuevo'
-            };
-            
-            // Guardar en localStorage
-            guardarCita(citaData);
-            
-            // Mostrar confirmación
-            showConfirmation(citaData);
-            
-            // Limpiar formulario
-            this.reset();
+            const v = id => document.getElementById(id).value.trim();
+            let mensaje = `Hola Jonh Jota Soluciones, soy ${v('clienteNombre')}.\nServicio: ${v('servicioSolicitado')}\n${v('descripcionProblema')}`;
+            if (v('fechaCita')) mensaje += `\nFecha preferida: ${v('fechaCita')}`;
+            window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener');
         });
-        
-        function guardarCita(citaData) {
-            // Obtener citas existentes
-            const citas = JSON.parse(localStorage.getItem('jonhjota_citas') || '[]');
-            
-            // Agregar nueva cita
-            citas.push({
-                id: Date.now(),
-                ...citaData
-            });
-            
-            // Guardar
-            localStorage.setItem('jonhjota_citas', JSON.stringify(citas));
-            
-            console.log('Cita guardada:', citaData);
-        }
-        
-        function enviarWhatsApp() {
-            const nombre = document.getElementById('clienteNombre').value;
-            const telefono = document.getElementById('clienteTelefono').value;
-            const servicio = document.getElementById('servicioSolicitado').value;
-            
-            if (!nombre || !telefono || !servicio) {
-                alert('Por favor completa los campos obligatorios');
-                return;
-            }
-            
-            const mensaje = `Hola Jonh Jota Soluciones, soy ${nombre}. Necesito el servicio de: ${servicio}. Mi teléfono es: ${telefono}.`;
-            const whatsappURL = `https://wa.me/573168614180?text=${encodeURIComponent(mensaje)}`;
-            
-            window.open(whatsappURL, '_blank');
-        }
-        
-        function showNotification(message) {
-            // Crear notificación
-            const notification = document.createElement('div');
-            notification.style.cssText = `
-                position: fixed;
-                bottom: 20px;
-                right: 20px;
-                background: var(--secondary);
-                color: white;
-                padding: 15px 25px;
-                border-radius: 10px;
-                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-                z-index: 1000;
-                animation: slideIn 0.3s ease;
-            `;
-            
-            notification.innerHTML = `
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <i class="fas fa-check-circle"></i>
-                    <span>${message}</span>
-                </div>
-            `;
-            
-            document.body.appendChild(notification);
-            
-            // Remover después de 3 segundos
-            setTimeout(() => {
-                notification.remove();
-            }, 3000);
-        }
-        
-        function showConfirmation(data) {
-            const modal = document.createElement('div');
-            modal.style.cssText = `
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0,0,0,0.8);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                z-index: 2000;
-                animation: fadeIn 0.3s ease;
-            `;
-            
-            modal.innerHTML = `
-                <div style="background: white; padding: 40px; border-radius: 20px; max-width: 500px; width: 90%; text-align: center;">
-                    <div style="background: var(--secondary); color: white; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 20px;">
-                        <i class="fas fa-check"></i>
-                    </div>
-                    
-                    <h2 style="color: var(--dark); margin-bottom: 15px;">¡Cita Agendada!</h2>
-                    <p style="color: #64748b; margin-bottom: 25px;">
-                        Hemos recibido tu solicitud. Te contactaremos en menos de 2 horas para confirmar.
-                    </p>
-                    
-                    <div style="background: #f8fafc; padding: 20px; border-radius: 10px; margin-bottom: 25px; text-align: left;">
-                        <p><strong>Cliente:</strong> ${data.nombre}</p>
-                        <p><strong>Servicio:</strong> ${data.servicio}</p>
-                        <p><strong>Fecha:</strong> ${data.fecha} (${data.horario})</p>
-                        <p><strong>Teléfono:</strong> ${data.telefono}</p>
-                    </div>
-                    
-                    <button onclick="this.parentElement.parentElement.remove()" style="background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 8px; font-weight: bold; cursor: pointer;">
-                        Entendido
-                    </button>
-                </div>
-            `;
-            
-            document.body.appendChild(modal);
-        }
-        
-        // Inicializar fecha mínima (hoy)
-        document.addEventListener('DOMContentLoaded', function() {
-            const hoy = new Date().toISOString().split('T')[0];
-            document.getElementById('fechaCita').min = hoy;
-            document.getElementById('fechaCita').value = hoy;
-            
-            // Cargar citas existentes del localStorage
-            const citas = JSON.parse(localStorage.getItem('jonhjota_citas') || '[]');
-            console.log(`Tienes ${citas.length} citas agendadas`);
-        });
-        
-        // Agregar estilos de animación
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes slideIn {
-                from { transform: translateX(100%); opacity: 0; }
-                to { transform: translateX(0); opacity: 1; }
-            }
-            
-            @keyframes fadeIn {
-                from { opacity: 0; }
-                to { opacity: 1; }
-            }
-        `;
-        document.head.appendChild(style);
     </script>
 </body>
 </html>
