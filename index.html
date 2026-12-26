@@ -20,6 +20,56 @@
   <style type="text/tailwindcss">
     @theme { --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
   </style>
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+    /* Movimiento corto y con sentido; todo se apaga con prefers-reduced-motion */
+    .tarjeta{position:relative;isolation:isolate;transition:border-color .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+    .tarjeta::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(20rem circle at var(--x,50%) var(--y,0%),rgba(16,185,129,.16),transparent 70%)}
+    .boton{transition:background-color .2s,border-color .2s,color .2s,transform .15s}
+    .boton:active{transform:scale(.97)}
+    .icono,.flecha,.enviar{transition:transform .25s cubic-bezier(.2,.8,.2,1),color .25s}
+    .opcion{transition:border-color .2s,color .2s,background-color .2s}
+    .opcion[aria-pressed="true"],.filtro[aria-pressed="true"]{background-color:rgba(16,185,129,.12)}
+    .enlace{background:linear-gradient(#10b981,#10b981) 0 100%/0 2px no-repeat;transition:background-size .25s,color .2s}
+    .enlace[aria-current="true"]{color:#fafafa;background-size:100% 2px}
+    @media (hover:hover){
+      .tarjeta:hover{border-color:rgba(16,185,129,.45);transform:translateY(-4px)}
+      .tarjeta:hover::before{opacity:1}
+      .tarjeta:hover .icono{color:#34d399;transform:scale(1.12)}
+      .boton:hover .flecha{transform:translateY(3px)}
+      .boton:hover .enviar{transform:translate(3px,-3px)}
+      .enlace:hover{background-size:100% 2px}
+    }
+    #progreso{transform:scaleX(0);transform-origin:0 50%}
+    .js [data-entra]{opacity:0;translate:0 28px}
+    .js [data-entra].visible{opacity:1;translate:0 0;transition:opacity .6s calc(var(--orden,0)*80ms) ease-out,translate .6s calc(var(--orden,0)*80ms) cubic-bezier(.2,.8,.2,1),border-color .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+    #menuMovil{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+    #menuMovil>div{overflow:hidden}
+    #menuMovil a{opacity:0;translate:0 -8px;transition:opacity .25s,translate .25s}
+    #menuMovil.abierto{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+    #menuMovil.abierto a{opacity:1;translate:0 0;transition-delay:calc(var(--orden)*45ms + 80ms)}
+    @media (min-width:1024px){#menuMovil{display:none}}
+    .punto{display:inline-block;width:.45rem;height:.45rem;margin-right:.25rem;border-radius:50%;background:#6ee7b7;animation:punto 1s infinite}
+    .punto:nth-child(2){animation-delay:.15s}.punto:nth-child(3){animation-delay:.3s}
+    @keyframes punto{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+    .canal[aria-pressed="true"]{background-color:rgba(245,184,0,.12)}
+    .vivo{animation:vivo 2s ease-in-out infinite}
+    @keyframes vivo{50%{opacity:.35}}
+    #estatica{background:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0 3px,transparent 3px 7px)}
+    .cambio #estatica{animation:estatica .32s steps(5)}
+    .cambio #canalNombre{animation:canal .4s cubic-bezier(.2,.8,.2,1)}
+    @keyframes estatica{0%{opacity:.55;transform:translateY(0)}50%{opacity:.35;transform:translateY(-9px)}100%{opacity:0;transform:translateY(5px)}}
+    @keyframes canal{0%{transform:scaleY(.1);opacity:0}100%{transform:none;opacity:1}}
+    .cursor::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:#6ee7b7}
+    .elegido{animation:elegido 1.1s ease-out}
+    @keyframes elegido{0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}100%{box-shadow:0 0 0 14px rgba(16,185,129,0)}}
+    ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .js [data-entra]{opacity:1;translate:0 0}
+      .tarjeta:hover,.boton:active{transform:none}
+    }
+  </style>
 </head>
 <body class="bg-[#09090b] font-sans text-zinc-50 antialiased">
   <a href="#inicio" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-emerald-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-zinc-950">Ir al contenido</a>
@@ -28,17 +78,18 @@
   <header class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#09090b]/80 backdrop-blur-md">
     <div class="px-5"><nav class="mx-auto flex h-16 max-w-6xl items-center justify-between" aria-label="Principal">
       <a href="#inicio" class="rounded text-lg font-extrabold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Jonh Jota Soluciones</a>
-      <div class="hidden items-center gap-7 lg:flex"><a href="#software" class="rounded text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Software</a><a href="#proyectos" class="rounded text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Proyectos</a><a href="#libro" class="rounded text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Libro</a><a href="#soporte" class="rounded text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Soporte técnico</a><a href="#contacto" class="rounded text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Contacto</a>
-        <a href="https://wa.me/573168614180?text=Hola%20Jonh%20Jota%20Soluciones%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" class="rounded-lg bg-emerald-500 px-4 py-2 font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Escribir por WhatsApp</a>
+      <div class="hidden items-center gap-5 xl:gap-7 lg:flex"><a href="#software" class="enlace rounded py-1 text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Software</a><a href="#proyectos" class="enlace rounded py-1 text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Proyectos</a><a href="#soporte" class="enlace rounded py-1 text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Soporte técnico</a><a href="#tv" class="enlace rounded py-1 text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">TV en vivo</a><a href="#libro" class="enlace rounded py-1 text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Libro</a><a href="#contacto" class="enlace rounded py-1 text-zinc-400 hover:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Contacto</a>
+        <a href="https://wa.me/573168614180?text=Hola%20Jonh%20Jota%20Soluciones%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" class="boton rounded-lg bg-emerald-500 px-4 py-2 font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Escribir por WhatsApp</a>
       </div>
       <button id="btnMenu" type="button" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir menú" class="grid size-11 cursor-pointer place-items-center rounded-lg lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">
         <span data-icono="abrir"><i data-lucide="menu" class="size-6" aria-hidden="true"></i></span>
         <span data-icono="cerrar" class="hidden"><i data-lucide="x" class="size-6" aria-hidden="true"></i></span>
       </button>
     </nav></div>
-    <div id="menuMovil" class="hidden border-t border-white/10 bg-[#09090b] px-5 py-4 lg:hidden">
-      <div class="flex flex-col"><a href="#software" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Software</a><a href="#proyectos" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Proyectos</a><a href="#libro" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Libro</a><a href="#soporte" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Soporte técnico</a><a href="#contacto" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Contacto</a>
-        <a href="https://wa.me/573168614180?text=Hola%20Jonh%20Jota%20Soluciones%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" class="mt-3 rounded-lg bg-emerald-500 px-4 py-3 text-center font-semibold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Escribir por WhatsApp</a>
+    <div id="progreso" class="absolute inset-x-0 -bottom-px h-0.5 bg-emerald-500" aria-hidden="true"></div>
+    <div id="menuMovil" class="bg-[#09090b] px-5" inert>
+      <div class="flex flex-col"><a href="#software" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Software</a><a href="#proyectos" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Proyectos</a><a href="#soporte" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Soporte técnico</a><a href="#tv" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">TV en vivo</a><a href="#libro" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Libro</a><a href="#contacto" class="rounded-lg px-3 py-3 text-lg text-zinc-50 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Contacto</a>
+        <a href="https://wa.me/573168614180?text=Hola%20Jonh%20Jota%20Soluciones%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" class="mb-5 mt-3 boton rounded-lg bg-emerald-500 px-4 py-3 text-center font-semibold text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Escribir por WhatsApp</a>
       </div>
     </div>
   </header>
@@ -52,112 +103,235 @@
           <h1 class="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">Tu negocio funciona mejor con software hecho para él</h1>
           <p class="mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">Creo programas, páginas web, aplicaciones y bots a la medida. También reparo y mejoro computadores.</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#contacto" class="rounded-lg bg-emerald-500 px-6 py-3.5 text-center font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Contar qué necesito</a>
-            <a href="#software" class="rounded-lg border border-white/15 px-6 py-3.5 text-center font-semibold text-zinc-50 hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Ver servicios</a>
+            <a href="#contacto" class="boton rounded-lg bg-emerald-500 px-6 py-3.5 text-center font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Contar qué necesito</a>
+            <a href="#software" class="boton rounded-lg border border-white/15 px-6 py-3.5 text-center font-semibold text-zinc-50 hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Ver servicios</a>
           </div>
         </div>
 
-        <div class="rounded-2xl border border-white/10 bg-[#111114] p-5 sm:p-6">
+        <div data-tarjeta class="tarjeta rounded-2xl border border-white/10 bg-[#111114] p-5 sm:p-6">
           <h2 class="text-lg font-bold">¿Qué quieres resolver?</h2>
-          <div class="mt-4 grid gap-2 sm:grid-cols-2"><button type="button" data-necesidad="Software a la medida" data-texto="Necesito controlar las ventas y el inventario de mi negocio." aria-pressed="true" class="cursor-pointer rounded-lg border border-white/10 px-4 py-3 text-left font-medium text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Controlar ventas e inventario</button><button type="button" data-necesidad="Páginas web" data-texto="Quiero una página para que me encuentren y me escriban." aria-pressed="false" class="cursor-pointer rounded-lg border border-white/10 px-4 py-3 text-left font-medium text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Conseguir clientes por internet</button><button type="button" data-necesidad="Bots y automatización" data-texto="Quiero un bot que responda a mis clientes." aria-pressed="false" class="cursor-pointer rounded-lg border border-white/10 px-4 py-3 text-left font-medium text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Responder mensajes sin descanso</button><button type="button" data-necesidad="Cambio a SSD" data-texto="Mi computador está muy lento y quiero mejorarlo." aria-pressed="false" class="cursor-pointer rounded-lg border border-white/10 px-4 py-3 text-left font-medium text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Mi computador está lento</button></div>
-          <div class="mt-5 rounded-xl bg-[#09090b] p-4" aria-live="polite">
-            <p class="ml-auto max-w-[90%] rounded-xl rounded-br-none bg-emerald-950 px-4 py-3 leading-relaxed text-zinc-50">Hola Jonh Jota Soluciones. <span id="heroTexto">Necesito controlar las ventas y el inventario de mi negocio.</span><br>Servicio: <span id="heroServicio">Software a la medida</span></p>
+          <div class="mt-4 grid gap-2 sm:grid-cols-2"><button type="button" data-necesidad="Software a la medida" data-texto="Necesito controlar las ventas y el inventario de mi negocio." aria-pressed="true" class="opcion cursor-pointer rounded-lg border border-white/10 px-4 py-3 text-left font-medium text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Controlar ventas e inventario</button><button type="button" data-necesidad="Páginas web" data-texto="Quiero una página para que me encuentren y me escriban." aria-pressed="false" class="opcion cursor-pointer rounded-lg border border-white/10 px-4 py-3 text-left font-medium text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Conseguir clientes por internet</button><button type="button" data-necesidad="Bots y automatización" data-texto="Quiero un bot que responda a mis clientes." aria-pressed="false" class="opcion cursor-pointer rounded-lg border border-white/10 px-4 py-3 text-left font-medium text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Responder mensajes sin descanso</button><button type="button" data-necesidad="Cambio a SSD" data-texto="Mi computador está muy lento y quiero mejorarlo." aria-pressed="false" class="opcion cursor-pointer rounded-lg border border-white/10 px-4 py-3 text-left font-medium text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Mi computador está lento</button></div>
+          <p id="heroLector" class="sr-only" aria-live="polite"></p>
+          <div class="mt-5 flex min-h-40 items-start rounded-xl bg-[#09090b] p-4 sm:min-h-34" aria-hidden="true">
+            <p id="burbuja" class="ml-auto max-w-[90%] whitespace-pre-line rounded-xl rounded-br-none bg-emerald-950 px-4 py-3 leading-relaxed text-zinc-50">Hola Jonh Jota Soluciones. Necesito controlar las ventas y el inventario de mi negocio.
+Servicio: Software a la medida</p>
           </div>
-          <a id="heroEnviar" href="https://wa.me/573168614180?text=Hola%20Jonh%20Jota%20Soluciones%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" class="mt-4 flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"><i data-lucide="send" class="size-5" aria-hidden="true"></i>Enviar este mensaje por WhatsApp</a>
+          <a id="heroEnviar" href="https://wa.me/573168614180?text=Hola%20Jonh%20Jota%20Soluciones%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" class="mt-4 flex items-center justify-center boton gap-2 rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"><i data-lucide="send" class="enviar size-5" aria-hidden="true"></i>Enviar este mensaje por WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <!-- Software -->
-    <section id="software" class="scroll-mt-16 px-5 py-20 lg:py-24">
+    <!-- Servicios y proyectos -->
+    <section id="servicios" class="px-5 py-20 lg:py-24">
       <div class="mx-auto max-w-6xl">
-        <h2 class="max-w-2xl text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Soluciones digitales para vender más y trabajar con orden</h2>
-        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">Me cuentas el problema, te propongo una solución y la construimos por etapas.</p>
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="flex h-full flex-col rounded-2xl border border-emerald-500/50 bg-[#111114] p-6">
+        <h2 data-entra class="max-w-3xl text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Soluciones digitales para vender más y equipos que no te frenan</h2>
+        <div data-entra class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar servicios y proyectos"><button type="button" data-filtro="todos" aria-pressed="true" class="filtro boton cursor-pointer rounded-lg border border-white/10 px-5 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Todos</button><button type="button" data-filtro="software" aria-pressed="false" class="filtro boton cursor-pointer rounded-lg border border-white/10 px-5 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Software</button><button type="button" data-filtro="soporte" aria-pressed="false" class="filtro boton cursor-pointer rounded-lg border border-white/10 px-5 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-emerald-500 aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Soporte</button></div>
+        <p id="filtroEstado" class="sr-only" aria-live="polite"></p>
+
+        <div id="software" data-cat="software" class="scroll-mt-24 pt-14">
+          <h3 data-entra class="text-2xl font-bold tracking-tight">Desarrollo de software</h3>
+          <p data-entra class="mt-2 max-w-2xl text-lg leading-relaxed text-zinc-400">Me cuentas el problema, te propongo una solución y la construimos por etapas.</p>
+          <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-emerald-500/50 bg-[#111114] p-6">
             <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="code" class="size-6 text-emerald-500" aria-hidden="true"></i>
+              <i data-lucide="code" class="icono size-6 text-emerald-500" aria-hidden="true"></i>
               <span class="rounded-full bg-emerald-500 px-3 py-1 text-xs font-bold text-zinc-950">Más solicitado</span>
             </div>
-            <h3 class="mt-5 text-xl font-bold text-zinc-50">Software a la medida</h3>
+            <h4 class="mt-5 text-xl font-bold text-zinc-50">Software a la medida</h4>
             <p class="mt-2 font-medium text-zinc-50">Deja de llevar el negocio en cuadernos</p>
             <p class="mt-2 leading-relaxed text-zinc-400">Ventas, inventario, clientes y reportes en un programa hecho para tu forma de trabajar.</p>
-            <div class="mt-auto pt-6"><button type="button" data-servicio="Software a la medida" aria-label="Consultar: Software a la medida" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar</button></div>
+            <div class="mt-auto pt-6"><button type="button" data-servicio="Software a la medida" aria-label="Consultar: Software a la medida" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
           </article>
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
             <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="globe" class="size-6 text-emerald-500" aria-hidden="true"></i>
+              <i data-lucide="globe" class="icono size-6 text-emerald-500" aria-hidden="true"></i>
               
             </div>
-            <h3 class="mt-5 text-xl font-bold text-zinc-50">Páginas web</h3>
+            <h4 class="mt-5 text-xl font-bold text-zinc-50">Páginas web</h4>
             <p class="mt-2 font-medium text-zinc-50">Que te encuentren y te escriban</p>
             <p class="mt-2 leading-relaxed text-zinc-400">Una página rápida, clara en el celular y con tu WhatsApp siempre a la mano.</p>
-            <div class="mt-auto pt-6"><button type="button" data-servicio="Páginas web" aria-label="Consultar: Páginas web" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar</button></div>
+            <div class="mt-auto pt-6"><button type="button" data-servicio="Páginas web" aria-label="Consultar: Páginas web" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
           </article>
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
             <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="smartphone" class="size-6 text-emerald-500" aria-hidden="true"></i>
+              <i data-lucide="smartphone" class="icono size-6 text-emerald-500" aria-hidden="true"></i>
               
             </div>
-            <h3 class="mt-5 text-xl font-bold text-zinc-50">Aplicaciones móviles</h3>
+            <h4 class="mt-5 text-xl font-bold text-zinc-50">Aplicaciones móviles</h4>
             <p class="mt-2 font-medium text-zinc-50">Tu negocio en el bolsillo del cliente</p>
             <p class="mt-2 leading-relaxed text-zinc-400">Aplicaciones Android para tu negocio o para esa idea que quieres lanzar.</p>
-            <div class="mt-auto pt-6"><button type="button" data-servicio="Aplicaciones móviles" aria-label="Consultar: Aplicaciones móviles" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar</button></div>
+            <div class="mt-auto pt-6"><button type="button" data-servicio="Aplicaciones móviles" aria-label="Consultar: Aplicaciones móviles" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
           </article>
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
             <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="bot" class="size-6 text-emerald-500" aria-hidden="true"></i>
+              <i data-lucide="bot" class="icono size-6 text-emerald-500" aria-hidden="true"></i>
               
             </div>
-            <h3 class="mt-5 text-xl font-bold text-zinc-50">Bots y automatización</h3>
+            <h4 class="mt-5 text-xl font-bold text-zinc-50">Bots y automatización</h4>
             <p class="mt-2 font-medium text-zinc-50">Menos tareas repetidas cada día</p>
             <p class="mt-2 leading-relaxed text-zinc-400">Bots que responden, avisan y hacen por ti el trabajo que se repite.</p>
-            <div class="mt-auto pt-6"><button type="button" data-servicio="Bots y automatización" aria-label="Consultar: Bots y automatización" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar</button></div>
+            <div class="mt-auto pt-6"><button type="button" data-servicio="Bots y automatización" aria-label="Consultar: Bots y automatización" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
           </article>
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
             <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="sparkles" class="size-6 text-emerald-500" aria-hidden="true"></i>
+              <i data-lucide="sparkles" class="icono size-6 text-emerald-500" aria-hidden="true"></i>
               
             </div>
-            <h3 class="mt-5 text-xl font-bold text-zinc-50">Inteligencia artificial para negocios</h3>
+            <h4 class="mt-5 text-xl font-bold text-zinc-50">Inteligencia artificial para negocios</h4>
             <p class="mt-2 font-medium text-zinc-50">Aprende a usarla en tu trabajo real</p>
             <p class="mt-2 leading-relaxed text-zinc-400">Te enseño a aplicarla en textos, atención, ventas y organización.</p>
-            <div class="mt-auto pt-6"><button type="button" data-servicio="Inteligencia artificial para negocios" aria-label="Consultar: Inteligencia artificial para negocios" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar</button></div>
+            <div class="mt-auto pt-6"><button type="button" data-servicio="Inteligencia artificial para negocios" aria-label="Consultar: Inteligencia artificial para negocios" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
           </article>
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
             <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="server" class="size-6 text-emerald-500" aria-hidden="true"></i>
+              <i data-lucide="server" class="icono size-6 text-emerald-500" aria-hidden="true"></i>
               
             </div>
-            <h3 class="mt-5 text-xl font-bold text-zinc-50">Plataformas en línea</h3>
+            <h4 class="mt-5 text-xl font-bold text-zinc-50">Plataformas en línea</h4>
             <p class="mt-2 font-medium text-zinc-50">Todo tu equipo en el mismo sistema</p>
             <p class="mt-2 leading-relaxed text-zinc-400">Usuarios, panel de control y datos en tiempo real, desde cualquier lugar.</p>
-            <div class="mt-auto pt-6"><button type="button" data-servicio="Plataformas en línea" aria-label="Consultar: Plataformas en línea" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar</button></div>
+            <div class="mt-auto pt-6"><button type="button" data-servicio="Plataformas en línea" aria-label="Consultar: Plataformas en línea" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
           </article>
+          </div>
+        </div>
+
+        <div id="proyectos" data-cat="software" class="scroll-mt-24 pt-16">
+          <h3 data-entra class="text-2xl font-bold tracking-tight">Proyectos que ya construí</h3>
+          <div class="mt-8 grid gap-5 md:grid-cols-3">
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+            <i data-lucide="map-pin" class="icono size-6 text-emerald-500" aria-hidden="true"></i>
+            <h4 class="mt-4 text-xl font-bold text-zinc-50">GPS Platform</h4>
+            <p class="mt-2 leading-relaxed text-zinc-400">Rastreo de vehículos en tiempo real, con mapa, historial de recorridos y alertas.</p>
+          </article>
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+            <i data-lucide="dumbbell" class="icono size-6 text-emerald-500" aria-hidden="true"></i>
+            <h4 class="mt-4 text-xl font-bold text-zinc-50">Jota Fitness</h4>
+            <p class="mt-2 leading-relaxed text-zinc-400">Aplicación Android con rutinas, seguimiento y progreso.</p>
+          </article>
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+            <i data-lucide="calculator" class="icono size-6 text-emerald-500" aria-hidden="true"></i>
+            <h4 class="mt-4 text-xl font-bold text-zinc-50">Ágil Sistema Contable</h4>
+            <p class="mt-2 leading-relaxed text-zinc-400">Programa de escritorio para contabilidad, con reportes en PDF y Excel.</p>
+          </article>
+          </div>
+        </div>
+
+        <div id="soporte" data-cat="soporte" class="scroll-mt-24 pt-16">
+          <h3 data-entra class="text-2xl font-bold tracking-tight">Tu computador rápido otra vez, sin comprar uno nuevo</h3>
+          <p data-entra class="mt-2 max-w-3xl text-lg leading-relaxed text-zinc-400">Precios en pesos colombianos. Pregúntame por la atención a domicilio en tu zona.</p>
+          <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+            <div class="flex min-h-7 items-center justify-between gap-3">
+              <i data-lucide="wrench" class="icono size-6 text-zinc-400" aria-hidden="true"></i>
+              
+            </div>
+            <h4 class="mt-5 text-lg font-bold text-zinc-50">Mantenimiento Preventivo</h4>
+            <p class="mt-2 leading-relaxed text-zinc-400">Limpieza interna, cambio de pasta térmica y optimización del sistema.</p>
+            <div class="mt-auto pt-6">
+              <p class="text-2xl font-extrabold text-zinc-50">$120.000</p>
+              
+              <div class="mt-4"><button type="button" data-servicio="Mantenimiento Preventivo" aria-label="Solicitar: Mantenimiento Preventivo" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Solicitar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
+            </div>
+          </article>
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-emerald-500/50 bg-[#111114] p-6">
+            <div class="flex min-h-7 items-center justify-between gap-3">
+              <i data-lucide="hard-drive" class="icono size-6 text-zinc-400" aria-hidden="true"></i>
+              <span class="rounded-full bg-emerald-500 px-3 py-1 text-xs font-bold text-zinc-950">Más solicitado</span>
+            </div>
+            <h4 class="mt-5 text-lg font-bold text-zinc-50">Cambio a SSD</h4>
+            <p class="mt-2 leading-relaxed text-zinc-400">Cambiamos tu disco mecánico por uno SSD para que el equipo arranque en segundos.</p>
+            <div class="mt-auto pt-6">
+              <p class="text-2xl font-extrabold text-zinc-50">$120.000</p>
+              <p class="mt-1 leading-relaxed text-zinc-400">Precio de la mano de obra. El disco se compra aparte y su costo depende del almacenamiento.</p>
+              <div class="mt-4"><button type="button" data-servicio="Cambio a SSD" aria-label="Solicitar: Cambio a SSD" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Solicitar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
+            </div>
+          </article>
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+            <div class="flex min-h-7 items-center justify-between gap-3">
+              <i data-lucide="memory-stick" class="icono size-6 text-zinc-400" aria-hidden="true"></i>
+              
+            </div>
+            <h4 class="mt-5 text-lg font-bold text-zinc-50">Ampliación de RAM</h4>
+            <p class="mt-2 leading-relaxed text-zinc-400">Más memoria para trabajar con varios programas a la vez sin que se trabe.</p>
+            <div class="mt-auto pt-6">
+              <p class="text-2xl font-extrabold text-zinc-50">Desde $120.000</p>
+              <p class="mt-1 leading-relaxed text-zinc-400">Precio de la mano de obra. La memoria RAM tiene un costo aparte.</p>
+              <div class="mt-4"><button type="button" data-servicio="Ampliación de RAM" aria-label="Solicitar: Ampliación de RAM" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Solicitar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
+            </div>
+          </article>
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+            <div class="flex min-h-7 items-center justify-between gap-3">
+              <i data-lucide="monitor-cog" class="icono size-6 text-zinc-400" aria-hidden="true"></i>
+              
+            </div>
+            <h4 class="mt-5 text-lg font-bold text-zinc-50">Formateo e Instalación</h4>
+            <p class="mt-2 leading-relaxed text-zinc-400">Windows 10/11, Office, drivers y antivirus. Tu PC queda como nueva.</p>
+            <div class="mt-auto pt-6">
+              <p class="text-2xl font-extrabold text-zinc-50">$100.000</p>
+              
+              <div class="mt-4"><button type="button" data-servicio="Formateo e Instalación" aria-label="Solicitar: Formateo e Instalación" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Solicitar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
+            </div>
+          </article>
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+            <div class="flex min-h-7 items-center justify-between gap-3">
+              <i data-lucide="keyboard" class="icono size-6 text-zinc-400" aria-hidden="true"></i>
+              
+            </div>
+            <h4 class="mt-5 text-lg font-bold text-zinc-50">Cambio de Teclado/Pantalla</h4>
+            <p class="mt-2 leading-relaxed text-zinc-400">Reparación de portátiles: teclados, pantallas y bisagras.</p>
+            <div class="mt-auto pt-6">
+              <p class="text-2xl font-extrabold text-zinc-50">Consultar</p>
+              
+              <div class="mt-4"><button type="button" data-servicio="Cambio de Teclado/Pantalla" aria-label="Consultar: Cambio de Teclado/Pantalla" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
+            </div>
+          </article>
+          <article data-tarjeta data-entra class="tarjeta group flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
+            <div class="flex min-h-7 items-center justify-between gap-3">
+              <i data-lucide="laptop" class="icono size-6 text-zinc-400" aria-hidden="true"></i>
+              
+            </div>
+            <h4 class="mt-5 text-lg font-bold text-zinc-50">Compra/Venta PC Usadas</h4>
+            <p class="mt-2 leading-relaxed text-zinc-400">Equipos reacondicionados con garantía, o vende el que ya no usas.</p>
+            <div class="mt-auto pt-6">
+              <p class="text-2xl font-extrabold text-zinc-50">Desde $500.000</p>
+              
+              <div class="mt-4"><button type="button" data-servicio="Compra/Venta PC Usadas" aria-label="Consultar: Compra/Venta PC Usadas" class="boton flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar<i data-lucide="arrow-down" class="flecha size-4" aria-hidden="true"></i></button></div>
+            </div>
+          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Proyectos -->
-    <section id="proyectos" class="scroll-mt-16 px-5 py-20 lg:py-24">
-      <div class="mx-auto max-w-6xl">
-        <h2 class="max-w-2xl text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Proyectos que ya construí</h2>
-        <div class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-          <article class="flex h-full flex-col border-t border-white/15 pt-6">
-            <i data-lucide="map-pin" class="size-6 text-emerald-500" aria-hidden="true"></i>
-            <h3 class="mt-4 text-xl font-bold text-zinc-50">GPS Platform</h3>
-            <p class="mt-2 leading-relaxed text-zinc-400">Rastreo de vehículos en tiempo real, con mapa, historial de recorridos y alertas.</p>
-          </article>
-          <article class="flex h-full flex-col border-t border-white/15 pt-6">
-            <i data-lucide="dumbbell" class="size-6 text-emerald-500" aria-hidden="true"></i>
-            <h3 class="mt-4 text-xl font-bold text-zinc-50">Jota Fitness</h3>
-            <p class="mt-2 leading-relaxed text-zinc-400">Aplicación Android con rutinas, seguimiento y progreso.</p>
-          </article>
-          <article class="flex h-full flex-col border-t border-white/15 pt-6">
-            <i data-lucide="calculator" class="size-6 text-emerald-500" aria-hidden="true"></i>
-            <h3 class="mt-4 text-xl font-bold text-zinc-50">Ágil Sistema Contable</h3>
-            <p class="mt-2 leading-relaxed text-zinc-400">Programa de escritorio para contabilidad, con reportes en PDF y Excel.</p>
-          </article>
+    <!-- Retrofuturo Digital -->
+    <section id="tv" class="scroll-mt-16 px-5 pb-20 lg:pb-28">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <div data-entra>
+          <div class="rounded-3xl border border-white/10 bg-[#111114] p-3 sm:p-4">
+            <div id="pantalla" class="relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-2xl bg-[#0f2a5f] p-5 sm:aspect-video sm:p-7">
+              <div class="flex items-center justify-between gap-3 font-semibold">
+                <span class="flex items-center gap-2"><span class="vivo size-2.5 rounded-full bg-red-500" aria-hidden="true"></span>En vivo</span>
+                <span id="horaTv" class="tabular-nums text-blue-100"></span>
+              </div>
+              <div aria-live="polite">
+                <p id="canalNombre" class="text-4xl font-extrabold leading-none tracking-tight sm:text-5xl">Retrofuturo 24/7</p>
+                <p id="canalInfo" class="mt-3 max-w-md text-lg leading-snug text-blue-100">La programación del canal, que cambia según la hora.</p>
+              </div>
+              <div class="flex gap-1.5" aria-hidden="true"><span class="h-1.5 w-16 rounded-full bg-[#f5b800]"></span><span class="h-1.5 w-10 rounded-full bg-sky-400"></span><span class="h-1.5 w-6 rounded-full bg-red-500"></span></div>
+              <div id="estatica" class="pointer-events-none absolute inset-0 opacity-0" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Cambiar de canal"><button type="button" data-canal="Retrofuturo 24/7" data-info="La programación del canal, que cambia según la hora." aria-pressed="true" class="canal boton cursor-pointer rounded-lg border border-white/10 px-4 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-[#f5b800] aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">24/7</button><button type="button" data-canal="Retrofuturo Cine" data-info="Películas en español todo el día." aria-pressed="false" class="canal boton cursor-pointer rounded-lg border border-white/10 px-4 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-[#f5b800] aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Cine</button><button type="button" data-canal="Retrofuturo Acción" data-info="Películas de acción y suspenso en español latino." aria-pressed="false" class="canal boton cursor-pointer rounded-lg border border-white/10 px-4 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-[#f5b800] aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Acción</button><button type="button" data-canal="Retrofuturo Comedia" data-info="Comedias completas dobladas al español." aria-pressed="false" class="canal boton cursor-pointer rounded-lg border border-white/10 px-4 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-[#f5b800] aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Comedia</button><button type="button" data-canal="Retrofuturo Documental" data-info="Ciencia, historia y el mundo, en español." aria-pressed="false" class="canal boton cursor-pointer rounded-lg border border-white/10 px-4 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-[#f5b800] aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Documental</button><button type="button" data-canal="Retrofuturo Infantil" data-info="Programas para los más pequeños." aria-pressed="false" class="canal boton cursor-pointer rounded-lg border border-white/10 px-4 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-[#f5b800] aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Infantil</button><button type="button" data-canal="Retrofuturo Fe" data-info="Programación cristiana para la familia." aria-pressed="false" class="canal boton cursor-pointer rounded-lg border border-white/10 px-4 py-2.5 font-semibold text-zinc-400 hover:text-zinc-50 aria-pressed:border-[#f5b800] aria-pressed:text-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Fe</button></div>
+        </div>
+        <div data-entra>
+          <h2 class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Retrofuturo Digital, mi canal de TV por internet</h2>
+          <p class="mt-4 text-lg leading-relaxed text-zinc-400">Televisión gratis y en español: cine, acción, comedia, documentales, programas infantiles y fe. También reúne señales de noticias, música y naturaleza las 24 horas.</p>
+          <p id="ahoraCaja" class="mt-6 border-l-2 border-[#f5b800] pl-4 leading-relaxed" hidden><span class="text-zinc-400">Ahora en Retrofuturo 24/7</span><br><span id="ahoraTv" class="text-lg font-semibold"></span></p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="https://jonhota77.github.io/Jonhota77canaltv.github.io/" target="_blank" rel="noopener" class="boton flex items-center justify-center gap-2 rounded-lg bg-[#f5b800] px-6 py-3.5 font-semibold text-zinc-950 hover:bg-[#ffcb2e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"><i data-lucide="play" class="size-5" aria-hidden="true"></i>Ver el canal gratis</a>
+            <a href="https://wa.me/573164309001?text=Hola%2C%20quiero%20anunciar%20mi%20negocio%20en%20Retrofuturo%20Digital." target="_blank" rel="noopener" class="boton rounded-lg border border-white/15 px-6 py-3.5 text-center font-semibold text-zinc-50 hover:border-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Anunciar mi negocio</a>
+          </div>
+          <p class="mt-5 text-sm leading-relaxed text-zinc-400">Los programas se transmiten desde los canales oficiales de sus dueños en YouTube.</p>
         </div>
       </div>
     </section>
@@ -165,103 +339,15 @@
     <!-- Libro -->
     <section id="libro" class="scroll-mt-16 border-y border-white/10 bg-[#111114] px-5 py-20 lg:py-24">
       <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[280px_1fr] md:gap-16">
-        <img src="portada-dificil-de-manejar.jpg" width="600" height="900" loading="lazy" alt="Portada del libro Difícil de manejar, de Jonh Jota" class="h-auto w-56 rounded-sm md:w-full">
+        <img data-entra src="data:image/webp;base64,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" width="560" height="840" alt="Portada del libro Difícil de manejar, de Jonh Jota" class="h-auto w-56 rounded-sm md:w-full">
         <div>
-          <h2 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Difícil de manejar</h2>
+          <h2 data-entra class="text-4xl font-extrabold tracking-tight sm:text-5xl">Difícil de manejar</h2>
           <p class="mt-4 max-w-xl text-lg leading-relaxed text-zinc-400">Mi libro: 52 leyes para leer a la gente, ganar respeto y poner límites. Lo escribí en pandemia y hoy lo publico con mi nombre.</p>
           <ul class="mt-6 space-y-3">
             <li class="flex gap-3"><i data-lucide="file-text" class="mt-0.5 size-5 shrink-0 text-emerald-500" aria-hidden="true"></i><span>Libro en PDF, disponible de inmediato al confirmarse tu compra</span></li>
             <li class="flex gap-3"><i data-lucide="headphones" class="mt-0.5 size-5 shrink-0 text-emerald-500" aria-hidden="true"></i><span>Audiolibro narrado con inteligencia artificial, que te envío por WhatsApp en un máximo de 48 horas</span></li>
           </ul>
-          <a href="https://go.hotmart.com/T109200623E" target="_blank" rel="noopener" class="mt-8 inline-block rounded-lg bg-emerald-500 px-6 py-3.5 font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Ver el libro en Hotmart</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Servicio técnico -->
-    <section id="soporte" class="scroll-mt-16 px-5 py-20 lg:py-24">
-      <div class="mx-auto max-w-6xl">
-        <h2 class="max-w-2xl text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Tu computador rápido otra vez, sin comprar uno nuevo</h2>
-        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-400">Precios en pesos colombianos. Pregúntame por la atención a domicilio en tu zona.</p>
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
-            <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="wrench" class="size-6 text-zinc-400" aria-hidden="true"></i>
-              
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-zinc-50">Mantenimiento Preventivo</h3>
-            <p class="mt-2 leading-relaxed text-zinc-400">Limpieza interna, cambio de pasta térmica y optimización del sistema.</p>
-            <div class="mt-auto pt-6">
-              <p class="text-2xl font-extrabold text-zinc-50">$120.000</p>
-              
-              <div class="mt-4"><button type="button" data-servicio="Mantenimiento Preventivo" aria-label="Solicitar: Mantenimiento Preventivo" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Solicitar</button></div>
-            </div>
-          </article>
-          <article class="flex h-full flex-col rounded-2xl border border-emerald-500/50 bg-[#111114] p-6">
-            <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="hard-drive" class="size-6 text-zinc-400" aria-hidden="true"></i>
-              <span class="rounded-full bg-emerald-500 px-3 py-1 text-xs font-bold text-zinc-950">Más solicitado</span>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-zinc-50">Cambio a SSD</h3>
-            <p class="mt-2 leading-relaxed text-zinc-400">Cambiamos tu disco mecánico por uno SSD para que el equipo arranque en segundos.</p>
-            <div class="mt-auto pt-6">
-              <p class="text-2xl font-extrabold text-zinc-50">$120.000</p>
-              <p class="mt-1 leading-relaxed text-zinc-400">Precio de la mano de obra. El disco se compra aparte y su costo depende del almacenamiento.</p>
-              <div class="mt-4"><button type="button" data-servicio="Cambio a SSD" aria-label="Solicitar: Cambio a SSD" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold bg-emerald-500 text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Solicitar</button></div>
-            </div>
-          </article>
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
-            <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="memory-stick" class="size-6 text-zinc-400" aria-hidden="true"></i>
-              
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-zinc-50">Ampliación de RAM</h3>
-            <p class="mt-2 leading-relaxed text-zinc-400">Más memoria para trabajar con varios programas a la vez sin que se trabe.</p>
-            <div class="mt-auto pt-6">
-              <p class="text-2xl font-extrabold text-zinc-50">Desde $120.000</p>
-              <p class="mt-1 leading-relaxed text-zinc-400">Precio de la mano de obra. La memoria RAM tiene un costo aparte.</p>
-              <div class="mt-4"><button type="button" data-servicio="Ampliación de RAM" aria-label="Solicitar: Ampliación de RAM" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Solicitar</button></div>
-            </div>
-          </article>
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
-            <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="monitor-cog" class="size-6 text-zinc-400" aria-hidden="true"></i>
-              
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-zinc-50">Formateo e Instalación</h3>
-            <p class="mt-2 leading-relaxed text-zinc-400">Windows 10/11, Office, drivers y antivirus. Tu PC queda como nueva.</p>
-            <div class="mt-auto pt-6">
-              <p class="text-2xl font-extrabold text-zinc-50">$100.000</p>
-              
-              <div class="mt-4"><button type="button" data-servicio="Formateo e Instalación" aria-label="Solicitar: Formateo e Instalación" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Solicitar</button></div>
-            </div>
-          </article>
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
-            <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="keyboard" class="size-6 text-zinc-400" aria-hidden="true"></i>
-              
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-zinc-50">Cambio de Teclado/Pantalla</h3>
-            <p class="mt-2 leading-relaxed text-zinc-400">Reparación de portátiles: teclados, pantallas y bisagras.</p>
-            <div class="mt-auto pt-6">
-              <p class="text-2xl font-extrabold text-zinc-50">Consultar</p>
-              
-              <div class="mt-4"><button type="button" data-servicio="Cambio de Teclado/Pantalla" aria-label="Consultar: Cambio de Teclado/Pantalla" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar</button></div>
-            </div>
-          </article>
-          <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-[#111114] p-6">
-            <div class="flex min-h-7 items-center justify-between gap-3">
-              <i data-lucide="laptop" class="size-6 text-zinc-400" aria-hidden="true"></i>
-              
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-zinc-50">Compra/Venta PC Usadas</h3>
-            <p class="mt-2 leading-relaxed text-zinc-400">Equipos reacondicionados con garantía, o vende el que ya no usas.</p>
-            <div class="mt-auto pt-6">
-              <p class="text-2xl font-extrabold text-zinc-50">Desde $500.000</p>
-              
-              <div class="mt-4"><button type="button" data-servicio="Compra/Venta PC Usadas" aria-label="Consultar: Compra/Venta PC Usadas" class="w-full cursor-pointer rounded-lg px-4 py-3 font-semibold border border-white/15 text-zinc-50 hover:border-emerald-500 hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Consultar</button></div>
-            </div>
-          </article>
+          <a href="https://go.hotmart.com/T109200623E" target="_blank" rel="noopener" class="mt-8 inline-block boton rounded-lg bg-emerald-500 px-6 py-3.5 font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">Ver el libro en Hotmart</a>
         </div>
       </div>
     </section>
@@ -280,7 +366,7 @@
           </dl>
         </div>
 
-        <form id="formContacto" class="rounded-2xl border border-white/10 bg-[#111114] p-6 sm:p-8">
+        <form id="formContacto" data-entra class="rounded-2xl border border-white/10 bg-[#111114] p-6 sm:p-8">
           <label for="nombre" class="block font-medium">Tu nombre</label>
           <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required class="mt-2 w-full rounded-lg border border-white/15 bg-[#09090b] px-4 py-3 text-base text-zinc-50 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-2 focus:outline-emerald-500/40">
           <label for="servicio" class="mt-5 block font-medium">Servicio</label>
@@ -306,7 +392,7 @@
           </select>
           <label for="mensaje" class="mt-5 block font-medium">¿Qué necesitas?</label>
           <textarea id="mensaje" name="mensaje" rows="4" maxlength="600" required class="mt-2 w-full rounded-lg border border-white/15 bg-[#09090b] px-4 py-3 text-base text-zinc-50 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-2 focus:outline-emerald-500/40"></textarea>
-          <button type="submit" class="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 py-3.5 font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"><i data-lucide="send" class="size-5" aria-hidden="true"></i>Enviar por WhatsApp</button>
+          <button type="submit" class="mt-6 flex w-full cursor-pointer items-center justify-center boton gap-2 rounded-lg bg-emerald-500 px-6 py-3.5 font-semibold text-zinc-950 hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"><i data-lucide="send" class="enviar size-5" aria-hidden="true"></i><span id="textoEnviar">Enviar por WhatsApp</span></button>
         </form>
       </div>
     </section>
@@ -322,40 +408,154 @@
     const $ = (id) => document.getElementById(id);
     const enlaceWhatsApp = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
+    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const todos = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
+
     // Iconos: si el CDN falla, el resto de la página sigue funcionando
     if (window.lucide) lucide.createIcons();
+
+    // Entradas escalonadas: el orden se cuenta dentro de cada grupo
+    const entradas = todos('[data-entra]');
+    entradas.forEach((el) => {
+      const grupo = [...el.parentElement.children].filter((x) => x.hasAttribute('data-entra'));
+      el.style.setProperty('--orden', Math.min(grupo.indexOf(el), 5));
+    });
+    if (suave && 'IntersectionObserver' in window) {
+      const observador = new IntersectionObserver((lista) => lista.forEach((x) => {
+        if (!x.isIntersecting) return;
+        x.target.classList.add('visible');
+        observador.unobserve(x.target);
+      }), { rootMargin: '0px 0px -8% 0px' });
+      entradas.forEach((el) => observador.observe(el));
+    } else {
+      entradas.forEach((el) => el.classList.add('visible'));
+    }
+
+    // Progreso de lectura y sección activa
+    const enlaces = todos('.enlace');
+    const secciones = enlaces.map((a) => document.querySelector(a.hash));
+    let pendiente = false;
+    function alDesplazar() {
+      pendiente = false;
+      const total = document.documentElement.scrollHeight - innerHeight;
+      $('progreso').style.transform = `scaleX(${total > 0 ? Math.min(scrollY / total, 1) : 0})`;
+      let activa = -1;
+      secciones.forEach((s, i) => { if (!s.hidden && s.getBoundingClientRect().top < innerHeight * 0.4) activa = i; });
+      enlaces.forEach((a, i) => a.setAttribute('aria-current', i === activa));
+    }
+    const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(alDesplazar); } };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    alDesplazar();
+
+    // Luz que sigue el cursor en las tarjetas
+    if (suave && matchMedia('(hover: hover)').matches) {
+      todos('[data-tarjeta]').forEach((t) => t.addEventListener('pointermove', (e) => {
+        const c = t.getBoundingClientRect();
+        t.style.setProperty('--x', `${e.clientX - c.left}px`);
+        t.style.setProperty('--y', `${e.clientY - c.top}px`);
+      }));
+    }
 
     // Menú móvil
     const btnMenu = $('btnMenu');
     const menu = $('menuMovil');
+    todos('a', menu).forEach((a, i) => a.style.setProperty('--orden', i));
     function abrirMenu(abierto) {
-      menu.classList.toggle('hidden', !abierto);
+      menu.classList.toggle('abierto', abierto);
+      menu.inert = !abierto;
       btnMenu.setAttribute('aria-expanded', abierto);
       btnMenu.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
       btnMenu.querySelector('[data-icono="abrir"]').classList.toggle('hidden', abierto);
       btnMenu.querySelector('[data-icono="cerrar"]').classList.toggle('hidden', !abierto);
     }
-    btnMenu.addEventListener('click', () => abrirMenu(btnMenu.getAttribute('aria-expanded') !== 'true'));
+    btnMenu.addEventListener('click', () => abrirMenu(!menu.classList.contains('abierto')));
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) abrirMenu(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirMenu(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); btnMenu.focus(); }
+    });
 
-    // Mensaje rápido del inicio
-    const necesidades = document.querySelectorAll('[data-necesidad]');
-    function elegirNecesidad(boton) {
-      necesidades.forEach((b) => b.setAttribute('aria-pressed', b === boton));
-      $('heroTexto').textContent = boton.dataset.texto;
-      $('heroServicio').textContent = boton.dataset.necesidad;
-      $('heroEnviar').href = enlaceWhatsApp(`Hola Jonh Jota Soluciones. ${boton.dataset.texto}\nServicio: ${boton.dataset.necesidad}`);
+    // Filtro: Todos, Software, Soporte
+    const filtros = todos('[data-filtro]');
+    const grupos = todos('[data-cat]');
+    function aplicarFiltro(valor) {
+      filtros.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === valor));
+      grupos.forEach((x) => { x.hidden = valor !== 'todos' && x.dataset.cat !== valor; });
+      pedir();
     }
-    necesidades.forEach((b) => b.addEventListener('click', () => elegirNecesidad(b)));
-    elegirNecesidad(necesidades[0]);
+    filtros.forEach((b) => b.addEventListener('click', () => {
+      const cambiar = () => aplicarFiltro(b.dataset.filtro);
+      if (suave && document.startViewTransition) document.startViewTransition(cambiar); else cambiar();
+      $('filtroEstado').textContent = `Mostrando: ${b.textContent}`;
+    }));
+    // Un enlace del menú nunca debe llevar a un grupo oculto por el filtro
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      const destino = a && a.hash.length > 1 && document.querySelector(a.hash);
+      if (destino && destino.hidden) aplicarFiltro('todos');
+    });
+
+    // Selector con vista previa del mensaje
+    const necesidades = todos('[data-necesidad]');
+    const burbuja = $('burbuja');
+    let reloj;
+    function elegirNecesidad(boton, anunciar) {
+      const texto = `Hola Jonh Jota Soluciones. ${boton.dataset.texto}\nServicio: ${boton.dataset.necesidad}`;
+      necesidades.forEach((b) => b.setAttribute('aria-pressed', b === boton));
+      $('heroEnviar').href = enlaceWhatsApp(texto);
+      if (anunciar) $('heroLector').textContent = `Mensaje listo: ${texto}`;
+      clearTimeout(reloj);
+      burbuja.classList.remove('cursor');
+      if (!suave) { burbuja.textContent = texto; return; }
+      burbuja.innerHTML = '<span class="punto"></span><span class="punto"></span><span class="punto"></span>';
+      let n = 0;
+      const escribir = () => {
+        n += 2;
+        burbuja.textContent = texto.slice(0, n);
+        burbuja.classList.toggle('cursor', n < texto.length);
+        if (n < texto.length) reloj = setTimeout(escribir, 24);
+      };
+      reloj = setTimeout(escribir, 550);
+    }
+    necesidades.forEach((b) => b.addEventListener('click', () => elegirNecesidad(b, true)));
+    elegirNecesidad(necesidades[0], false);
+
+    // Televisor: cambio de canal
+    const canales = todos('[data-canal]');
+    const pantalla = $('pantalla');
+    canales.forEach((b) => b.addEventListener('click', () => {
+      canales.forEach((x) => x.setAttribute('aria-pressed', x === b));
+      $('canalNombre').textContent = b.dataset.canal;
+      $('canalInfo').textContent = b.dataset.info;
+      pantalla.classList.remove('cambio');
+      void pantalla.offsetWidth; // reinicia la animación
+      pantalla.classList.add('cambio');
+    }));
+
+    // Programación de Retrofuturo 24/7, en hora de Colombia: [hora de inicio, programa]
+    const PARRILLA = [
+      [0, 'Documentales de trasnocho'], [6, 'Fe y familia'], [8, 'Mañana infantil'], [11, 'Documentales del mediodía'],
+      [14, 'Tarde infantil'], [17, 'Fe y familia'], [19, 'Noche de risas'], [21, 'Noche de acción']
+    ];
+    function actualizarTv() {
+      const [h, m] = new Intl.DateTimeFormat('es-CO', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Bogota' }).format(new Date()).split(':').map(Number);
+      const i = PARRILLA.findLastIndex(([inicio]) => h >= inicio);
+      const fin = i + 1 < PARRILLA.length ? PARRILLA[i + 1][0] : 24;
+      const hora = (x) => `${x % 12 || 12}:00 ${x % 24 < 12 ? 'a. m.' : 'p. m.'}`;
+      $('horaTv').textContent = `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'a. m.' : 'p. m.'}`;
+      $('ahoraTv').textContent = `${PARRILLA[i][1]}, hasta ${fin === 24 ? 'la medianoche' : `las ${hora(fin)}`} (hora de Colombia)`;
+      $('ahoraCaja').hidden = false;
+    }
+    if (Array.prototype.findLastIndex) { actualizarTv(); setInterval(actualizarTv, 30000); }
 
     // Consultar / Solicitar: elige el servicio y lleva al formulario
-    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('[data-servicio]').forEach((b) => b.addEventListener('click', () => {
-      $('servicio').value = b.dataset.servicio;
+    todos('[data-servicio]').forEach((b) => b.addEventListener('click', () => {
+      const campo = $('servicio');
+      campo.value = b.dataset.servicio;
       $('contacto').scrollIntoView({ behavior: suave ? 'smooth' : 'auto' });
       $('nombre').focus({ preventScroll: true });
+      campo.classList.remove('elegido');
+      setTimeout(() => campo.classList.add('elegido'), suave ? 700 : 0);
     }));
 
     // Envío a WhatsApp
@@ -364,6 +564,8 @@
       const v = (id) => $(id).value.trim();
       const texto = `Hola Jonh Jota Soluciones, soy ${v('nombre')}.\nServicio: ${v('servicio')}\n${v('mensaje')}`;
       window.open(enlaceWhatsApp(texto), '_blank', 'noopener');
+      $('textoEnviar').textContent = 'Abriendo WhatsApp';
+      setTimeout(() => { $('textoEnviar').textContent = 'Enviar por WhatsApp'; }, 2500);
     });
   </script>
 </body>
